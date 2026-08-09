@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f7f2ec">
+<title>hjemmefra. — din første bolig, litt enklere</title>
+<style>
+:root{--bg:#f7f2ec;--card:#fffdf9;--ink:#292521;--muted:#7b7169;--brown:#806552;--brown2:#a88770;--pink:#ead9d3;--green:#dfeade;--red:#f0ddd8;--yellow:#eee5cf;--line:#e7ded5;--shadow:0 16px 45px rgba(63,46,34,.08)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}.app{max-width:1120px;margin:auto;padding:0 18px}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between}.logo{font-size:25px;font-weight:900;letter-spacing:-1.5px}.navbtn{border:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 13px;font-weight:750;cursor:pointer}
+.hero{padding:55px 0 75px;display:grid;grid-template-columns:1.05fr .95fr;gap:45px;align-items:center}.eyebrow{font-size:11px;letter-spacing:1.6px;font-weight:900;color:var(--brown)}h1{font-size:clamp(48px,7vw,82px);line-height:.91;letter-spacing:-4px;margin:13px 0 22px}h2{font-size:35px;letter-spacing:-2px;margin:7px 0 12px}h3{margin:0 0 8px}.lead{font-size:18px;line-height:1.6;color:var(--muted);max-width:600px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:25px}.btn{border:0;border-radius:14px;padding:14px 18px;font-size:15px;font-weight:850;cursor:pointer;text-decoration:none;display:inline-block}.primary{background:var(--ink);color:white}.light{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.preview{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:25px;box-shadow:var(--shadow);transform:rotate(1deg)}.previewtop{display:flex;justify-content:space-between}.tiny{color:var(--muted);font-size:13px}.bigmoney{font-size:44px;font-weight:900;letter-spacing:-2px;margin:8px 0}.bar{height:11px;background:#eee7df;border-radius:20px;overflow:hidden}.bar i{display:block;height:100%;width:70%;background:var(--brown)}.minirow{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}
+section{padding:70px 0}.head{margin-bottom:25px;max-width:680px}.muted{color:var(--muted);line-height:1.55}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.feature,.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:23px;box-shadow:0 8px 28px rgba(63,46,34,.035)}.emoji{font-size:28px;margin-bottom:12px}.feature p{font-size:14px;color:var(--muted);line-height:1.5}
+.panel{background:var(--ink);color:white;border-radius:30px;padding:30px}.panel .eyebrow{color:#d9bdaa}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}.field input,.field select{width:100%;padding:13px;border:1px solid #ffffff26;border-radius:12px;background:white;color:var(--ink);font-size:16px}.full{grid-column:1/-1}.panel .btn{margin-top:18px;background:white;color:var(--ink)}.result{margin-top:18px;background:white;color:var(--ink);border-radius:20px;padding:22px;display:none}.result.show{display:block}.resultgrid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:15px}.money{font-size:40px;font-weight:900;letter-spacing:-2px}.good{color:#52725a;font-weight:850}.warn{color:#a16050;font-weight:850}.rows .minirow:last-child{border:0}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:16px}.list{margin-top:12px}.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:14px}.item input{accent-color:var(--brown)}.priority{margin-left:auto;font-size:11px;padding:5px 8px;border-radius:999px;background:var(--pink);color:#76584b;font-weight:800}.priority.low{background:var(--green);color:#56705a}.savebox{background:var(--green);border-radius:18px;padding:18px;margin-top:14px}.savebox strong{font-size:26px}.budgetcards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:15px}.budget{padding:15px;background:#faf6f1;border-radius:15px}.budget b{display:block;font-size:20px;margin-top:4px}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:55px 0 75px}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:35px}.preview{display:none}.features,.tools,.resultgrid,.budgetcards{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.full{grid-column:auto}h1{letter-spacing:-3px}.panel{padding:22px}section{padding:52px 0}}
+</style>
+</head>
+<body>
+<div class="app">
+<nav><div class="logo">hjemmefra.</div><button class="navbtn" onclick="go('plan')">Lag min plan</button></nav>
+
+<main>
+<section class="hero">
+<div><div class="eyebrow">FØRSTE HJEM, MINDRE KAOS</div><h1>Voksenlivet, bare litt enklere.</h1><p class="lead">En liten digital hjelper for deg som skal flytte hjemmefra. Få kontroll på budsjett, innkjøp, sparing og alt du ikke visste at du måtte huske.</p><div class="actions"><button class="btn primary" onclick="go('plan')">Start min plan ✨</button><button class="btn light" onclick="go('features')">Se hva du får</button></div></div>
+<div class="preview"><div class="previewtop"><b>Min måned</b><span class="tiny">hjemmefra.</span></div><div class="tiny" style="margin-top:25px">Penger igjen</div><div class="bigmoney">4 280 kr</div><div class="bar"><i></i></div><div class="minirow"><span>🏠 Bolig</span><b>9 500 kr</b></div><div class="minirow"><span>🍝 Mat</span><b>3 500 kr</b></div><div class="minirow"><span>💰 Sparing</span><b>3 000 kr</b></div></div>
+</section>
+
+<section id="features"><div class="head"><div class="eyebrow">ALT PÅ ETT STED</div><h2>Du trenger ikke ha alt i hodet.</h2><p class="muted">Svar på noen spørsmål, så får du en enkel plan du kan bruke som utgangspunkt.</p></div>
+<div class="features"><div class="feature"><div class="emoji">💸</div><h3>Har jeg råd?</h3><p>Regn ut hva som er igjen når husleie, strøm, mat og sparing er betalt.</p></div><div class="feature"><div class="emoji">🛒</div><h3>Hva må jeg kjøpe?</h3><p>Prioritert innkjøpsliste så du ikke bruker hele lønna på søte interiørting første uke.</p></div><div class="feature"><div class="emoji">📦</div><h3>Hva må jeg huske?</h3><p>Sjekkliste fra kontrakt og strøm til håndklær og bilder av boligen.</p></div></div>
+</section>
+
+<section id="plan"><div class="panel"><div class="eyebrow">DIN PERSONLIGE PLAN</div><h2>La oss regne på livet ditt.</h2><p style="color:#c9c0b9;line-height:1.5">Tallene er bare et estimat. Du kan endre dem når du vil.</p>
+<div class="grid">
+<div class="field"><label>Inntekt etter skatt / mnd</label><input id="income" type="number" value="22000" min="0"></div>
+<div class="field"><label>Husleie / mnd</label><input id="rent" type="number" value="9500" min="0"></div>
+<div class="field"><label>Strøm + internett</label><input id="utilities" type="number" value="1200" min="0"></div>
+<div class="field"><label>Mat / mnd</label><input id="food" type="number" value="3500" min="0"></div>
+<div class="field"><label>Sparing / mnd</label><input id="saving" type="number" value="3000" min="0"></div>
+<div class="field"><label>Spart til nå</label><input id="cash" type="number" value="20000" min="0"></div>
+<div class="field full"><label>Hvordan skal du bo?</label><select id="living"><option>Alene</option><option>Med kjæreste/samboer</option><option>Med venner/roomies</option></select></div>
+</div>
+<button class="btn" onclick="calculate()">Lag min plan →</button>
+<div id="result" class="result">
+<div class="eyebrow">RESULTAT</div><div id="left" class="money"></div><div id="message"></div>
+<div class="resultgrid"><div class="rows"><div class="minirow"><span>🏠 Husleie</span><b id="rr"></b></div><div class="minirow"><span>⚡ Strøm + nett</span><b id="ru"></b></div><div class="minirow"><span>🍝 Mat</span><b id="rf"></b></div><div class="minirow"><span>💰 Sparing</span><b id="rs"></b></div></div>
+<div><b>Din flyttebuffer</b><p class="muted">Du har spart <b id="rc"></b>. Et fint første mål er å ha minst én måned med nødvendige utgifter i reserve.</p><div class="savebox">Neste mål<br><strong id="target"></strong></div></div></div>
+</div></div></section>
+
+<section><div class="head"><div class="eyebrow">🛒 INNKJØPSLISTE</div><h2>Kjøp smart, ikke alt på én gang.</h2><p class="muted">Trykk på ting etter hvert som du får dem. «Først» er ting jeg ville prioritert.</p></div>
+<div class="tools"><div class="card"><h3>Kjøkken</h3><div class="list">
+<label class="item"><input type="checkbox"> Stekepanne <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Gryte <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Tallerkener + skåler <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Bestikk <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Glass + kopper <span class="priority low">Kan vente</span></label><label class="item"><input type="checkbox"> Matbokser <span class="priority low">Kan vente</span></label></div></div>
+<div class="card"><h3>Soverom + bad</h3><div class="list"><label class="item"><input type="checkbox"> Sengetøy <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Håndklær <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Toalettpapir <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Vaskemiddel <span class="priority">Først</span></label><label class="item"><input type="checkbox"> Skittentøyskurv <span class="priority low">Kan vente</span></label><label class="item"><input type="checkbox"> Dekor <span class="priority low">Kan vente</span></label></div></div></div>
+</section>
+
+<section><div class="head"><div class="eyebrow">📦 FLYTTEPLAN</div><h2>Ikke glem de kjedelige tingene.</h2></div><div class="tools">
+<div class="card"><h3>Før du flytter</h3><div class="list"><label class="item"><input type="checkbox"> Les leiekontrakten nøye</label><label class="item"><input type="checkbox"> Sjekk depositum</label><label class="item"><input type="checkbox"> Ordne strøm</label><label class="item"><input type="checkbox"> Sjekk innboforsikring</label><label class="item"><input type="checkbox"> Meld flytting</label></div></div>
+<div class="card"><h3>På innflyttingsdagen</h3><div class="list"><label class="item"><input type="checkbox"> Ta bilder/video av boligen</label><label class="item"><input type="checkbox"> Sjekk vann, strøm og varme</label><label class="item"><input type="checkbox"> Finn sikringsskapet</label><label class="item"><input type="checkbox"> Finn hovedstoppekran</label><label class="item"><input type="checkbox"> Pust. Du klarte det. ♡</label></div></div></div>
+</section>
+
+<section><div class="head"><div class="eyebrow">🍝 MATBUDSJETT</div><h2>Gjør matpengene litt mer oversiktlige.</h2></div><div class="card"><p class="muted">Hvis du har <b>3 500 kr</b> til mat denne måneden, kan et enkelt utgangspunkt være:</p><div class="budgetcards"><div class="budget">Uke 1<b>875 kr</b></div><div class="budget">Uke 2<b>875 kr</b></div><div class="budget">Uke 3<b>875 kr</b></div></div><p class="muted" style="margin-bottom:0">Tips: legg igjen litt til slutten av måneden i stedet for å bruke alt i de første ukene.</p></div></section>
+</main>
+<footer>hjemmefra. — gjør det litt lettere å bli voksen ♡</footer>
+</div>
+<script>
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+function kr(n){return new Intl.NumberFormat("nb-NO",{style:"currency",currency:"NOK",maximumFractionDigits:0}).format(n);}
+function calculate(){
+ const income=+document.getElementById("income").value||0;
+ const rent=+document.getElementById("rent").value||0;
+ const util=+document.getElementById("utilities").value||0;
+ const food=+document.getElementById("food").value||0;
+ const save=+document.getElementById("saving").value||0;
+ const cash=+document.getElementById("cash").value||0;
+ const left=income-rent-util-food-save;
+ document.getElementById("left").textContent=kr(left);
+ document.getElementById("rr").textContent=kr(rent);
+ document.getElementById("ru").textContent=kr(util);
+ document.getElementById("rf").textContent=kr(food);
+ document.getElementById("rs").textContent=kr(save);
+ document.getElementById("rc").textContent=kr(cash);
+ const msg=document.getElementById("message");
+ msg.className=left>=2000?"good":"warn";
+ msg.textContent=left>=2000?"Dette ser ganske greit ut — du har en margin etter de oppgitte utgiftene.":"Her er marginen ganske liten. Prøv å justere utgiftene eller inntekten før du bestemmer deg.";
+ const target=Math.max(0,rent+util+food);
+ document.getElementById("target").textContent=kr(target);
+ document.getElementById("result").classList.add("show");
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"center"});
+}
+</script>
+</body>
+</html>
